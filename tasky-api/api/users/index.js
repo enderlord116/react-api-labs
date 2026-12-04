@@ -4,6 +4,12 @@ import asyncHandler from 'express-async-handler';
 
 const router = express.Router(); 
 
+// Get all users
+router.get('/', async (req, res) => {
+    const users = await User.find();
+    res.status(200).json(users);
+});
+
 // register(Create)/Authenticate User
 router.post('/', asyncHandler(async (req, res) => {
     if (req.query.action === 'register') {  // if action is 'register' then save to DB
