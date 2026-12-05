@@ -1,9 +1,10 @@
 import dotenv from 'dotenv';
 import express from 'express';
 import tasksRouter from './api/tasks';
+import usersRouter from './api/users';
 import cors from 'cors';
 import './db';
-import usersRouter from './api/users';
+import authenticate from './authenticate'
 
 dotenv.config();
 
@@ -27,7 +28,7 @@ app.use(express.static('public'));
 app.use(express.json());
 
 //routers
-app.use('/api/tasks', tasksRouter);
+app.use('/api/tasks', authenticate, tasksRouter);
 app.use('/api/users', usersRouter);
 
 app.use(errHandler);
